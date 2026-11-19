@@ -17,6 +17,8 @@ const router = express.Router();
  *             type: object
  *             required:
  *               - name
+ *               - email
+ *               - class
  *             properties:
  *               name:
  *                 type: string
@@ -24,6 +26,12 @@ const router = express.Router();
  *               email:
  *                 type: string
  *                 example: jane@example.com
+ *               class:
+ *                 type: string
+ *                 example: SS1A
+ *               age:
+ *                 type: number
+ *                 example: 16
  *     responses:
  *       201:
  *         description: Student created successfully
