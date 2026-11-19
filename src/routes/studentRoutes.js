@@ -3,6 +3,33 @@ import { Student } from "../models/Student.js";
 
 const router = express.Router();
 
+/**
+ * @swagger
+ * /api/students:
+ *   post:
+ *     summary: Create a new student
+ *     tags: [Students]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Jane Doe
+ *               email:
+ *                 type: string
+ *                 example: jane@example.com
+ *     responses:
+ *       201:
+ *         description: Student created successfully
+ *       400:
+ *         description: Validation or request error
+ */
 // Create
 router.post("/", async (req, res) => {
   try {
@@ -13,6 +40,18 @@ router.post("/", async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/students:
+ *   get:
+ *     summary: Get all students
+ *     tags: [Students]
+ *     responses:
+ *       200:
+ *         description: List of students sorted by newest first
+ *       500:
+ *         description: Server error
+ */
 // Read all
 router.get("/", async (req, res) => {
   try {
@@ -23,6 +62,27 @@ router.get("/", async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/students/{id}:
+ *   get:
+ *     summary: Get a single student by ID
+ *     tags: [Students]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB Student ID
+ *     responses:
+ *       200:
+ *         description: Student details
+ *       400:
+ *         description: Invalid ID format
+ *       404:
+ *         description: Student not found
+ */
 // Read single by ID
 router.get("/:id", async (req, res) => {
   try {
@@ -34,6 +94,40 @@ router.get("/:id", async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/students/{id}:
+ *   put:
+ *     summary: Update a student by ID
+ *     tags: [Students]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB Student ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Jane Updated
+ *               email:
+ *                 type: string
+ *                 example: jane.updated@example.com
+ *     responses:
+ *       200:
+ *         description: Updated student record
+ *       400:
+ *         description: Validation error or invalid ID
+ *       404:
+ *         description: Student not found
+ */
 // Update by ID
 router.put("/:id", async (req, res) => {
   try {
@@ -48,6 +142,27 @@ router.put("/:id", async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/students/{id}:
+ *   delete:
+ *     summary: Delete a student by ID
+ *     tags: [Students]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB Student ID
+ *     responses:
+ *       200:
+ *         description: Student deleted
+ *       400:
+ *         description: Invalid ID format
+ *       404:
+ *         description: Student not found
+ */
 // Delete by ID
 router.delete("/:id", async (req, res) => {
   try {

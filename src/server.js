@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 import studentRoutes from "./routes/studentRoutes.js";
+import { setupSwagger } from "./config/swagger.js";
 
 await connectDB();
 
@@ -15,6 +16,9 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/students", studentRoutes);
+
+// Mount Swagger UI at /api-docs
+setupSwagger(app);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
