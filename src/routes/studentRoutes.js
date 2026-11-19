@@ -21,13 +21,13 @@ const router = express.Router();
  *               - class
  *             properties:
  *               name:
- *                 type: string
+ *                 type: string (required)
  *                 example: Jane Doe
  *               email:
- *                 type: string
+ *                 type: string (required)
  *                 example: jane@example.com
  *               class:
- *                 type: string
+ *                 type: string (required)
  *                 example: SS1A
  *               age:
  *                 type: number
