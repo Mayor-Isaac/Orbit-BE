@@ -19,22 +19,32 @@ const router = express.Router();
  *           schema:
  *             type: object
  *             required:
- *               - name
- *               - email
- *               - class
+ *               - firstName
+ *               - classLevel
+ *               - guardianId
+ *               - guardianConsent
  *             properties:
- *               name:
+ *               firstName:
  *                 type: string
- *                 example: Jane Doe
- *               email:
- *                 type: string
- *                 example: jane@example.com
- *               class:
+ *                 example: Jane
+ *               classLevel:
  *                 type: string
  *                 example: SS1A
- *               age:
- *                 type: number
- *                 example: 16
+ *              guardianId:
+ *                 type: string
+ *                 example: 507f1f77bcf86cd799439011
+ *              guardianConsent:
+ *            type: boolean
+ *            example: true
+ *               targetExam:
+ *                 type: string
+ *                 example: waec || neco || jamb || none
+ *               gender:
+ *                 type: string
+ *                 example: male || female || prefer not to say
+ *               schoolName:
+ *                 type: string
+ *                 example: XYZ High School.
  *     responses:
  *       201:
  *         description: Student created successfully
@@ -94,6 +104,7 @@ router.get("/", async (req, res) => {
  *       404:
  *         description: Student not found
  */
+
 // Read single by ID
 router.get("/:id", async (req, res) => {
   try {
@@ -125,12 +136,18 @@ router.get("/:id", async (req, res) => {
  *           schema:
  *             type: object
  *             properties:
- *               name:
+ *               firstName:
  *                 type: string
  *                 example: Jane Updated
- *               email:
+ *               classLevel:
  *                 type: string
- *                 example: jane.updated@example.com
+ *                 example: New Class
+ *               targetExam:
+ *                 type: string
+ *                 example: waec || neco || jamb || none
+ *               schoolName:
+ *                 type: string
+ *                 example: XYZ High School.
  *     responses:
  *       200:
  *         description: Updated student record
