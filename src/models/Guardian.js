@@ -7,7 +7,7 @@ const guardianSchema = new mongoose.Schema(
     relationshipToStudent: {
       type: String,
       required: true,
-      options: ["parent", "guardian", "teacher"],
+      enum: ["parent", "guardian", "teacher"],
     },
     email: { type: String, trim: true, unique: true },
   },

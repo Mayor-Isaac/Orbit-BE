@@ -10,7 +10,7 @@ const studentSchema = new mongoose.Schema(
     schoolName: { type: String, trim: true },
     gender: {
       type: String,
-      options: ["male", "female", "prefer not to say"],
+      enum: ["male", "female", "prefer not to say"],
     },
   },
   { timestamps: true },

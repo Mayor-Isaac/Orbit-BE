@@ -26,6 +26,7 @@ const router = express.Router();
  *               password:
  *                 type: string (required)
  *                 example: password123
+ *              phoneNumber:
  *               relationshipToStudent:
  *                 type: string (required)
  *                 example: [ "parent", "guardian", "teacher" ]
