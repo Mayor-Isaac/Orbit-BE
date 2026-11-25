@@ -21,15 +21,15 @@ const router = express.Router();
  *               - relationshipToStudent
  *             properties:
  *               fullName:
- *                 type: string (required)
+ *                 type: string
  *                 example: Jane Doe
  *               password:
- *                 type: string (required)
+ *                 type: string
  *                 example: password123
  *              phoneNumber:
  *               relationshipToStudent:
- *                 type: string (required)
- *                 example: [ "parent", "guardian", "teacher" ]
+ *                 type: string
+ *                 enum: [ "parent", "guardian", "teacher" ]
  *     responses:
  *       201:
  *         description: Guardian created successfully
@@ -69,8 +69,6 @@ router.get("/", async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
-
 
 /**
  * @swagger
@@ -126,14 +124,14 @@ router.get("/:id", async (req, res) => {
  *             type: object
  *             properties:
  *               fullName:
- *                 type: string (required)
+ *                 type: string
  *                 example: Jane Doe
  *               password:
- *                 type: string (required)
+ *                 type: string
  *                 example: password123
  *               relationshipToStudent:
- *                 type: string (required)
- *                 example: [ "parent", "guardian", "teacher" ]
+ *                 type: string
+ *                 enum: [ "parent", "guardian", "teacher" ]
  *     responses:
  *       200:
  *         description: Updated guardian record

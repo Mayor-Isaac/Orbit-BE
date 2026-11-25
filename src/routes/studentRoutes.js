@@ -38,7 +38,7 @@ const router = express.Router();
  *            example: true
  *               targetExam:
  *                 type: string
- *                 example: waec || neco || jamb || none
+ *                 enum: ["waec", "neco", "jamb", "none"]
  *               gender:
  *                 type: string
  *                 example: male || female || prefer not to say
@@ -144,7 +144,7 @@ router.get("/:id", async (req, res) => {
  *                 example: New Class
  *               targetExam:
  *                 type: string
- *                 example: waec || neco || jamb || none
+ *                 enum: ["waec", "neco", "jamb", "none"]
  *               schoolName:
  *                 type: string
  *                 example: XYZ High School.
