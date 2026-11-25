@@ -27,6 +27,12 @@ const router = express.Router();
  *                 type: string
  *                 example: password123
  *              phoneNumber:
+ *                type: string
+ *                example: "+1234567890"
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example:
  *               relationshipToStudent:
  *                 type: string
  *                 enum: [ "parent", "guardian", "teacher" ]

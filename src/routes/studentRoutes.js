@@ -30,12 +30,12 @@ const router = express.Router();
  *               classLevel:
  *                 type: string
  *                 example: SS1A
- *              guardianId:
+ *               guardianId:
  *                 type: string
  *                 example: 507f1f77bcf86cd799439011
- *              guardianConsent:
- *            type: boolean
- *            example: true
+ *               guardianConsent:
+ *                 type: boolean
+ *                 example: true
  *               targetExam:
  *                 type: string
  *                 enum: ["waec", "neco", "jamb", "none"]
