@@ -38,10 +38,21 @@ const router = express.Router();
  *                 example: true
  *               targetExam:
  *                 type: string
- *                 enum: ["waec", "neco", "jamb", "none"]
+ *                 description: Allowed values are `waec`, `neco`, `jamb`, or `none`.
+ *                 enum:
+ *                    - waec
+ *                    - neco
+ *                    - jamb
+ *                    - none
+ *                 example: waec
  *               gender:
  *                 type: string
- *                 example: male || female || prefer not to say
+ *                 description: Allowed values are `male`, `female`, or `prefer not to say`.
+ *                 enum:
+ *                   - male
+ *                   - female
+ *                   - prefer not to say
+ *                 example: male
  *               schoolName:
  *                 type: string
  *                 example: XYZ High School.
